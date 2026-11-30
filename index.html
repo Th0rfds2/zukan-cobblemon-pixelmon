@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zukan · Wiki Cobblemon &amp; Pixelmon (0001–1025)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="#pokedex" class="brand" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="4" fill="#FFFDF8" stroke="#1A1816" stroke-width="2"/>
+            <path d="M2 16h28" stroke="#1A1816" stroke-width="2"/>
+            <path d="M2 6a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v10H2V6Z" fill="#D93829" stroke="#1A1816" stroke-width="2"/>
+            <circle cx="16" cy="16" r="4.5" fill="#FFFDF8" stroke="#1A1816" stroke-width="2"/>
+            <circle cx="16" cy="16" r="1.6" fill="#1A1816"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Zukan</span>
+          <span class="brand-code">COBBLEMON · PIXELMON</span>
+        </span>
+      </a>
+
+      <nav class="nav-strip" role="tablist" aria-label="Navegação principal">
+        <button class="nav-link active" data-tab="pokedex" role="tab" aria-selected="true">Pokédex</button>
+        <button class="nav-link" data-tab="items" role="tab" aria-selected="false">Itens &amp; Crafting</button>
+        <button class="nav-link" data-tab="team" role="tab" aria-selected="false">
+          Times <span class="nav-counter" id="nav-team-count">0/6</span>
+        </button>
+        <button class="nav-link" data-tab="guides" role="tab" aria-selected="false">Guias &amp; Calc.</button>
+        <button class="nav-link" data-tab="compare" role="tab" aria-selected="false">Comparar</button>
+        <button class="nav-link" data-tab="quiz" role="tab" aria-selected="false">Silhueta</button>
+      </nav>
+
+      <div class="masthead-right">
+        <div class="mod-switcher" role="group" aria-label="Selecionar Mod">
+          <button class="mod-sw-btn active" data-mod-focus="both" title="Mostrar Cobblemon e Pixelmon">Ambos</button>
+          <button class="mod-sw-btn" data-mod-focus="cobblemon" title="Foco em Cobblemon">Cobble</button>
+          <button class="mod-sw-btn" data-mod-focus="pixelmon" title="Foco em Pixelmon">Pixel</button>
+        </div>
+        <button class="tactile-btn" id="btn-random-hero" title="Abrir um Pokémon aleatório">
+          <span class="btn-ico-slot" data-icon="shuffle"></span>
+          <span class="hide-sm">Aleatório</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <!-- ==================== TAB 1: POKÉDEX ==================== -->
+    <section id="view-pokedex" class="view active">
+      <div class="index-bar">
+        <div class="index-title-block">
+          <h1 class="page-h1">Pokédex Nacional</h1>
+          <span class="mono-meta" id="results-summary">Carregando catálogo...</span>
+        </div>
+
+        <div class="index-tools">
+          <div class="view-switcher" role="group" aria-label="Modo de visualização">
+            <button class="switch-btn active" id="view-mode-grid" title="Visualização em grade" aria-pressed="true">
+              <span class="btn-ico-slot" data-icon="grid"></span>
+            </button>
+            <button class="switch-btn" id="view-mode-list" title="Visualização em tabela" aria-pressed="false">
+              <span class="btn-ico-slot" data-icon="list"></span>
+            </button>
+          </div>
+
+          <button class="tactile-btn" id="toggle-shiny-global" aria-pressed="false">
+            <span class="btn-ico-slot" data-icon="sparkle"></span>
+            <span>Shiny</span>
+          </button>
+
+          <button class="tactile-btn" id="toggle-favs-only" aria-pressed="false">
+            <span class="btn-ico-slot" data-icon="heart"></span>
+            <span>Salvos</span>
+            <span class="mono-count" id="fav-count-pill">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Painel de busca e filtros -->
+      <div class="filter-sheet">
+        <div class="filter-row-main">
+          <div class="search-field">
+            <span class="field-ico" data-icon="search"></span>
+            <input
+              type="text"
+              id="pokedex-search"
+              placeholder="Buscar espécie ou número (ex: Gengar, 0094)"
+              autocomplete="off"
+            />
+            <kbd class="kbd-hint" id="search-kbd">/</kbd>
+            <button class="field-clear hidden" id="search-clear" title="Limpar" aria-label="Limpar busca">
+              <span class="btn-ico-slot" data-icon="close"></span>
+            </button>
+          </div>
+
+          <select id="sort-select" class="select-field" aria-label="Ordenação">
+            <option value="id-asc">Ordem: 0001 → 1025</option>
+            <option value="id-desc">Ordem: 1025 → 0001</option>
+            <option value="name-asc">Ordem: A → Z</option>
+            <option value="name-desc">Ordem: Z → A</option>
+          </select>
+
+          <button class="text-action hidden" id="btn-reset-all-filters">Limpar filtros</button>
+        </div>
+
+        <div class="filter-row-gens">
+          <span class="row-tag">GEN</span>
+          <div class="gen-strip" id="gen-filters"></div>
+        </div>
+
+        <div class="filter-row-types">
+          <div class="row-tag-col">
+            <span class="row-tag">TIPO</span>
+            <button class="text-action hidden" id="btn-clear-type">Limpar</button>
+          </div>
+          <div class="type-strip" id="type-filters"></div>
+        </div>
+      </div>
+
+      <!-- Grade ou Tabela -->
+      <div class="pokemon-grid" id="pokedex-grid"></div>
+
+      <!-- Paginação -->
+      <div class="pagination-bar" id="pokedex-pagination"></div>
+    </section>
+
+    <!-- ==================== TAB 1B: ITENS & CRAFTING ==================== -->
+    <section id="view-items" class="view">
+      <div class="index-bar">
+        <div class="index-title-block">
+          <h1 class="page-h1">Enciclopédia de Itens &amp; Crafting</h1>
+          <span class="mono-meta">Pokébolas, Held Items competitivos, evoluções, EVs/IVs, Berries e receitas 3x3</span>
+        </div>
+      </div>
+      <div id="items-stage"></div>
+    </section>
+
+    <!-- ==================== TAB 2: TIMES PRO ==================== -->
+    <section id="view-team" class="view">
+      <div class="index-bar">
+        <div class="index-title-block">
+          <h1 class="page-h1">Construtor de Times Pro</h1>
+          <span class="mono-meta">Múltiplos times salvos · EVs, Naturezas, Itens, 4 Golpes, Templates Minecraft, Auto-Sinergia &amp; Showdown</span>
+        </div>
+        <div class="index-tools">
+          <button class="tactile-btn" id="btn-random-team">
+            <span class="btn-ico-slot" data-icon="shuffle"></span>
+            <span>Sortear 6</span>
+          </button>
+          <button class="tactile-btn danger" id="btn-clear-team">
+            <span class="btn-ico-slot" data-icon="trash"></span>
+            <span>Zerar Ativo</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="team-pro-stage"></div>
+    </section>
+
+    <!-- ==================== TAB 2B: GUIAS & CALCULADORAS ==================== -->
+    <section id="view-guides" class="view">
+      <div class="index-bar">
+        <div class="index-title-block">
+          <h1 class="page-h1">Guias &amp; Calculadoras</h1>
+          <span class="mono-meta">Calculadora de Captura · Naturezas &amp; Mints · EV Training · Matriz de Tipos · Biomas do Minecraft</span>
+        </div>
+      </div>
+      <div id="guides-stage"></div>
+    </section>
+
+    <!-- ==================== TAB 3: COMPARADOR ==================== -->
+    <section id="view-compare" class="view">
+      <div class="index-bar">
+        <div class="index-title-block">
+          <h1 class="page-h1">Comparador</h1>
+          <span class="mono-meta">Status base, BST e vantagem de tipo direta</span>
+        </div>
+        <div class="index-tools">
+          <button class="tactile-btn" id="btn-random-compare">
+            <span class="btn-ico-slot" data-icon="shuffle"></span>
+            <span>Sortear duelo</span>
+          </button>
+          <button class="tactile-btn" id="btn-swap-compare">
+            <span class="btn-ico-slot" data-icon="swap"></span>
+            <span>Inverter</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="compare-selectors">
+        <div class="compare-picker">
+          <span class="row-tag">LADO A</span>
+          <div class="autocomplete-wrap">
+            <span class="field-ico" data-icon="search"></span>
+            <input type="text" id="compare-input-a" placeholder="Trocar Pokémon A..." autocomplete="off" />
+            <div class="autocomplete-dropdown hidden" id="compare-dropdown-a"></div>
+          </div>
+        </div>
+        <div class="vs-stamp" aria-hidden="true">VS</div>
+        <div class="compare-picker">
+          <span class="row-tag">LADO B</span>
+          <div class="autocomplete-wrap">
+            <span class="field-ico" data-icon="search"></span>
+            <input type="text" id="compare-input-b" placeholder="Trocar Pokémon B..." autocomplete="off" />
+            <div class="autocomplete-dropdown hidden" id="compare-dropdown-b"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="compare-stage"></div>
+    </section>
+
+    <!-- ==================== TAB 4: QUIZ ==================== -->
+    <section id="view-quiz" class="view">
+      <div class="index-bar">
+        <div class="index-title-block">
+          <h1 class="page-h1">Quem é esse Pokémon?</h1>
+          <span class="mono-meta">Acerte pela silhueta · dicas custam 2 pts</span>
+        </div>
+        <div class="index-tools">
+          <select id="quiz-gen-select" class="select-field" aria-label="Geração do Quiz">
+            <option value="0">Todas as gerações (1–9)</option>
+            <option value="1">Gen I · Kanto</option>
+            <option value="2">Gen II · Johto</option>
+            <option value="3">Gen III · Hoenn</option>
+            <option value="4">Gen IV · Sinnoh</option>
+            <option value="5">Gen V · Unova</option>
+            <option value="6">Gen VI · Kalos</option>
+            <option value="7">Gen VII · Alola</option>
+            <option value="8">Gen VIII · Galar</option>
+            <option value="9">Gen IX · Paldea</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="quiz-arena" id="quiz-arena"></div>
+
+        <aside class="quiz-sidebar">
+          <div class="ledger-box">
+            <div class="ledger-row">
+              <span>Pontos</span>
+              <strong id="quiz-score">0</strong>
+            </div>
+            <div class="ledger-row">
+              <span>Sequência</span>
+              <strong id="quiz-streak">0</strong>
+            </div>
+            <div class="ledger-row accent">
+              <span>Recorde</span>
+              <strong id="quiz-best">0</strong>
+            </div>
+          </div>
+          <p class="ledger-note">
+            Sem dica: <strong>+10 pts</strong><br/>
+            1 dica: <strong>+8 pts</strong><br/>
+            2 dicas: <strong>+6 pts</strong><br/>
+            Ouvir o som (cry) é grátis.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL / FICHA DO ESPÉCIME ==================== -->
+  <div class="modal-backdrop hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-pokemon-name">
+    <div class="modal-sheet" id="detail-modal-card">
+      <button class="modal-close" id="modal-close-btn" aria-label="Fechar ficha">
+        <span class="btn-ico-slot" data-icon="close"></span>
+      </button>
+      <div id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="mono-meta">ZUKAN · DADOS VIA POKEAPI.CO/API/V2</span>
+      <span>Pokémon é marca registrada da Nintendo / Game Freak / Creatures.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
